@@ -15,22 +15,36 @@ A TUI/CLI tool for managing API configurations across multiple AI Coding Agents.
 
 ## Installation
 
-### Windows (PowerShell)
+### Quick Install (Recommended)
+
+**Windows (PowerShell):**
 
 ```powershell
-# Install from source
-git clone https://github.com/ivenlau/apichg.git
-cd apichg
-go build -o apichg.exe .
+powershell -c "irm https://raw.githubusercontent.com/ivenlau/apichg/main/install.ps1 | iex"
 ```
 
-### macOS / Linux
+**macOS / Linux:**
 
 ```bash
-# Install from source
+curl -fsSL https://raw.githubusercontent.com/ivenlau/apichg/main/install.sh | bash
+```
+
+### Install from Source
+
+Requires Go 1.22+.
+
+```bash
 git clone https://github.com/ivenlau/apichg.git
 cd apichg
 go build -o apichg .
+```
+
+**Windows:**
+
+```powershell
+git clone https://github.com/ivenlau/apichg.git
+cd apichg
+go build -o apichg.exe .
 ```
 
 ## Usage
