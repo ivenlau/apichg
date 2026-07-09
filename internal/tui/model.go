@@ -800,48 +800,36 @@ func (m Model) renderHome(accent string) string {
 		})
 	}
 
-	// ── Second pass: calculate max visual lines (accounting for wrap) ─
-	maxVisualLines := 0
-	innerWidth := cardWidth - 6 // border(2) + padding(4) for lipgloss RoundedBorder + Padding(1,2)
+	// ── Second pass: render all cards and find max height ───────────
+	var renderedCards []string
+	maxHeight := 0
 	for _, cd := range cardDataList {
-		visualLines := 1 // title line
-		for _, line := range cd.lines {
-			w := lipgloss.Width(line)
-			if w <= 0 {
-				visualLines++
-			} else {
-				visualLines += (w + innerWidth - 1) / innerWidth // ceil division
-			}
-		}
-		if visualLines > maxVisualLines {
-			maxVisualLines = visualLines
+		cardContent := cd.title + "\n" + strings.Join(cd.lines, "\n")
+		card := CardStyle(cd.accent, cd.selected).Width(cd.width)
+		rendered := card.Render(cardContent)
+		renderedCards = append(renderedCards, rendered)
+		h := lipgloss.Height(rendered)
+		if h > maxHeight {
+			maxHeight = h
 		}
 	}
 
-	// ── Third pass: pad content and render ─────────────────────────
+	// ── Third pass: pad cards to match max height ──────────────────
 	var cards []string
 	for _, cd := range cardDataList {
-		// Count current visual lines
-		visualLines := 1 // title
-		for _, line := range cd.lines {
-			w := lipgloss.Width(line)
-			if w <= 0 {
-				visualLines++
-			} else {
-				visualLines += (w + innerWidth - 1) / innerWidth
-			}
-		}
-		// Pad with empty lines
+		// Keep adding empty lines until height matches
 		padded := make([]string, len(cd.lines))
 		copy(padded, cd.lines)
-		for visualLines < maxVisualLines {
+		for {
+			cardContent := cd.title + "\n" + strings.Join(padded, "\n")
+			card := CardStyle(cd.accent, cd.selected).Width(cd.width)
+			rendered := card.Render(cardContent)
+			if lipgloss.Height(rendered) >= maxHeight {
+				cards = append(cards, rendered)
+				break
+			}
 			padded = append(padded, "")
-			visualLines++
 		}
-
-		cardContent := cd.title + "\n" + strings.Join(padded, "\n")
-		card := CardStyle(cd.accent, cd.selected).Width(cd.width)
-		cards = append(cards, card.Render(cardContent))
 	}
 
 	// Arrange cards into rows
