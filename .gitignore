@@ -1,0 +1,7 @@
+# Binary files
+*.exe
+*.exe~
+
+# Design documents
+apichg-ui设计.md
+apichg方案设计.md
