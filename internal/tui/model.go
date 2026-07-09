@@ -730,6 +730,11 @@ func (m Model) renderHome(accent string) string {
 	// Actual card width
 	cardWidth := (availableWidth - (cardsPerRow-1)*cardMargin) / cardsPerRow
 
+	// Determine if we should use compact cards (hide API Key and Base URL)
+	// Estimate: each row needs ~12 lines height, check if we have enough space
+	estimatedRows := (agentCount + cardsPerRow - 1) / cardsPerRow
+	compact := m.height < estimatedRows*12+12 // +12 for header, footer, toast
+
 	// ── First pass: build card data and find max content lines ──────
 	var cardDataList []cardData
 	maxLines := 0
@@ -763,8 +768,10 @@ func (m Model) renderHome(accent string) string {
 			lines = append(lines, "Provider: "+DimStyle().Render(providerName))
 
 			if cfg != nil {
-				lines = append(lines, "API Key:  "+DimStyle().Render(maskKey(cfg.APIKey)))
-				lines = append(lines, "Base URL: "+DimStyle().Render(cfg.BaseURL))
+				if !compact {
+					lines = append(lines, "API Key:  "+DimStyle().Render(maskKey(cfg.APIKey)))
+					lines = append(lines, "Base URL: "+DimStyle().Render(cfg.BaseURL))
+				}
 
 				defaultModel := "none"
 				for _, mdl := range cfg.Models {
@@ -847,7 +854,6 @@ func (m Model) renderHome(accent string) string {
 
 	// Build final view
 	var sb strings.Builder
-	sb.WriteString(TitleStyle().Render("◆  Agent Dashboard") + "\n\n")
 	sb.WriteString(grid)
 
 	return lipgloss.NewStyle().
@@ -1121,7 +1127,7 @@ func (m Model) renderFooter(accent string) string {
 		// Use selected agent's accent color on Home page
 		agentID := m.registry.List()[m.homeAgentIndex]
 		agentAccent := GetAgentAccent(agentID)
-		hints = "[Tab] Agent  [Enter] Providers  [s] Switch  [q] Quit  [?] Help"
+		hints = "[Tab] Agent  [Enter] Providers  [s] Switch"
 		return FooterStyle(accent).Width(m.width).Render(
 			AccentStyle(agentAccent).Render(" " + hints),
 		)
