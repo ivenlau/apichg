@@ -3,7 +3,7 @@
 #
 # Usage:
 #   powershell -ExecutionPolicy Bypass -File install.ps1
-#   powershell -c "irm https://raw.githubusercontent.com/USER/apichg/main/install.ps1 | iex"
+#   powershell -c "irm https://raw.githubusercontent.com/ivenlau/apichg/main/install.ps1 | iex"
 
 param(
     [string]$Version = "latest",
@@ -11,7 +11,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$Repo = "USER/apichg"  # Replace with your GitHub repo
+$Repo = "ivenlau/apichg"  # Replace with your GitHub repo
 
 Write-Host "◆ apichg installer" -ForegroundColor Cyan
 Write-Host ""

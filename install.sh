@@ -3,12 +3,12 @@
 # Downloads the latest release and installs to /usr/local/bin or ~/.local/bin
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/USER/apichg/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/ivenlau/apichg/main/install.sh | bash
 #   bash install.sh
 
 set -euo pipefail
 
-REPO="USER/apichg"  # Replace with your GitHub repo
+REPO="ivenlau/apichg"  # Replace with your GitHub repo
 VERSION="${1:-latest}"
 INSTALL_DIR="${APICHG_INSTALL_DIR:-}"
 
