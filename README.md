@@ -19,7 +19,7 @@ A TUI/CLI tool for managing API configurations across multiple AI Coding Agents.
 
 ```powershell
 # Install from source
-git clone https://github.com/yourusername/apichg.git
+git clone https://github.com/ivenlau/apichg.git
 cd apichg
 go build -o apichg.exe .
 ```
@@ -28,7 +28,7 @@ go build -o apichg.exe .
 
 ```bash
 # Install from source
-git clone https://github.com/yourusername/apichg.git
+git clone https://github.com/ivenlau/apichg.git
 cd apichg
 go build -o apichg .
 ```
